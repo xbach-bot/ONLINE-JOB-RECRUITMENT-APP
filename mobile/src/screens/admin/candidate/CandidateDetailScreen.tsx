@@ -50,6 +50,7 @@ const CandidateDetailScreen: React.FC = () => {
   const [actionLoading, setActionLoading] = useState(false);
 
   const load = async () => {
+    // Fetch candidate profile and CVs for admin review.
     setLoading(true);
     try {
       const [userRes, cvsRes] = await Promise.all([
@@ -78,6 +79,7 @@ const CandidateDetailScreen: React.FC = () => {
   }, [navigation, userId]);
 
   const handleLockUser = async () => {
+    // Lock candidate account with an optional reason.
     if (!user) return;
     setActionLoading(true);
     try {
@@ -94,6 +96,7 @@ const CandidateDetailScreen: React.FC = () => {
   };
 
   const handleUnlockUser = async () => {
+    // Unlock candidate account after confirmation.
     if (!user) return;
     Alert.alert(
       'Mở khóa tài khoản',

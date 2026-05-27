@@ -228,6 +228,7 @@ const NotificationTabIcon = ({
   const { user, isAuthenticated } = useAppSelector((state) => state.auth);
 
   const fetchUnread = async () => {
+    // Fetch unread notification count for badge.
     try {
       const res = await notificationService.getUnreadCount();
       setUnreadCount(res.data);
@@ -244,6 +245,7 @@ const NotificationTabIcon = ({
 
   useEffect(() => {
     if (!isAuthenticated || !user?._id) return;
+    // Live update badge when a new notification arrives.
     const socket = connectNotificationSocket(user._id);
     if (socket) {
       socket.on('notification', () => {

@@ -26,6 +26,7 @@ const UserDetailScreen: React.FC = () => {
   const [loading, setLoading] = useState(false);
 
   const load = async () => {
+    // Fetch user detail for admin view.
     setLoading(true);
     try {
       const res = await usersService.getUserById(userId);

@@ -59,6 +59,7 @@ export class UsersController {
     example: 10,
   })
   @Get()
+  /** Admin list users with pagination and filters. */
   findAll(@Query() qs: string) {
     return this.usersService.findAll(qs);
   }
@@ -67,6 +68,7 @@ export class UsersController {
   @ApiOperation({ summary: 'Get user by id' })
   @ApiBearerAuth()
   @Get(':id')
+  /** Get user detail by id (admin/user view). */
   findOne(@Param('id') id: string) {
     return this.usersService.findOne(id);
   }

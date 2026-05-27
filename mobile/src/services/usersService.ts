@@ -2,6 +2,7 @@ import api from './api';
 import { IApiResponse, IPaginatedResponse, IUser, IUserCV } from '../types';
 
 export const usersService = {
+  // Admin list users with pagination.
   async getUsers(): Promise<IApiResponse<IPaginatedResponse<IUser>>> {
     const response = await api.get('/users');
     return response.data;
@@ -13,6 +14,7 @@ export const usersService = {
   },
 
   async getUserById(id: string): Promise<IApiResponse<IUser>> {
+    // Admin view user detail.
     const response = await api.get(`/users/${id}`);
     return response.data;
   },
@@ -50,6 +52,7 @@ export const usersService = {
   },
 
   async getPendingHrs(): Promise<IApiResponse<IUser[]>> {
+    // Admin list HR accounts pending approval.
     const response = await api.get('/users/admin/pending-hrs');
     return response.data;
   },

@@ -71,6 +71,7 @@ export class UsersService {
   }
 
   async findAll(qs: any) {
+    // Admin list users with pagination and filters.
     const { filter, sort, population } = aqp(qs);
     delete filter.current;
     delete filter.pageSize;
@@ -111,6 +112,7 @@ export class UsersService {
   }
 
   async findOne(id: string) {
+    // User detail with sensitive fields excluded.
     if (!mongoose.Types.ObjectId.isValid(id)) {
       throw new NotFoundException('User not found');
     }

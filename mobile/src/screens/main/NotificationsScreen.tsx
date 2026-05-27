@@ -34,6 +34,7 @@ const NotificationsScreen: React.FC = () => {
   }, [navigation]);
 
   const loadNotifications = async () => {
+    // Fetch notification list for current user.
     try {
       const response = await notificationService.getNotifications();
       setNotifications(response.data.result || []);
@@ -116,6 +117,7 @@ const NotificationsScreen: React.FC = () => {
   };
 
   const handleMarkAsRead = async (id: string, isRead: boolean) => {
+    // Mark a single notification as read in API and state.
     if (isRead) return;
     try {
       await notificationService.markAsRead(id);

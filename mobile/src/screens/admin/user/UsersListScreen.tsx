@@ -32,6 +32,7 @@ const UsersListScreen: React.FC = () => {
   const [roleFilter, setRoleFilter] = useState<string | null>(null);
 
   const load = async () => {
+    // Fetch users for admin list view.
     setLoading(true);
     try {
       const res = await usersService.getUsers();

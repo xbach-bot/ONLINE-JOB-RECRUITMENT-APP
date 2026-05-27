@@ -38,6 +38,7 @@ export class NotificationsController {
   @Get('unread-count')
   @UseGuards(JwtAuthGuard)
   @ResponseMessage('Get unread count')
+  /** Get unread notification count for current user. */
   getUnreadCount(@User() user: IUser) {
     return this.notificationsService.getUnreadCount(user._id);
   }

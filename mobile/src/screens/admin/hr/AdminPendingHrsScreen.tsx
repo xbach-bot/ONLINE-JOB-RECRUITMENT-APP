@@ -30,6 +30,7 @@ const AdminPendingHrsScreen: React.FC = () => {
   const [selectedHr, setSelectedHr] = useState<IUser | null>(null);
 
   const load = async () => {
+    // Fetch HR accounts waiting for admin approval.
     setLoading(true);
     try {
       const res = await usersService.getPendingHrs();

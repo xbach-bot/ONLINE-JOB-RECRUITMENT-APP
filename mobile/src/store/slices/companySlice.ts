@@ -50,6 +50,7 @@ export const fetchCompanies = createAsyncThunk(
 
 export const fetchCompanyById = createAsyncThunk(
   'companies/fetchCompanyById',
+  // Fetch company detail for candidate view.
   async (id: string, { rejectWithValue }) => {
     try {
       const response = await companyService.getCompanyById(id);
