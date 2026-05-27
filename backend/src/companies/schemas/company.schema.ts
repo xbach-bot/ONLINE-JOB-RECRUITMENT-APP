@@ -18,6 +18,7 @@ export class Company {
   logo: string;
 
   @Prop({ type: [mongoose.Schema.Types.ObjectId], ref: 'User' })
+  // Users who follow this company.
   usersFollow: mongoose.Schema.Types.ObjectId[];
 
   @Prop()
@@ -27,6 +28,7 @@ export class Company {
   scale: string;
 
   @Prop({ type: [{ userId: String, name: String, email: String, avatar: String, requestedAt: Date }], default: [] })
+  // HR join requests waiting for company approval.
   pendingHrs: { userId: string; name: string; email: string; avatar?: string; requestedAt: Date }[];
 
   @Prop()
@@ -42,6 +44,7 @@ export class Company {
   deletedAt: Date;
 
   @Prop()
+  // Admin approval status for company visibility.
   isActive: boolean;
 
   @Prop({ type: Object })

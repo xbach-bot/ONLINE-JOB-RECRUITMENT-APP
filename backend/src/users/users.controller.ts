@@ -138,6 +138,7 @@ export class UsersController {
   @ApiOperation({ summary: 'Lock user account (Admin only)' })
   @ApiBearerAuth()
   @ApiResponse({ status: 200, description: 'Lock user successfully' })
+  /** Admin locks a user account with an optional reason. */
   @Post(':id/lock')
   lockUser(
     @Param('id') id: string,
@@ -152,6 +153,7 @@ export class UsersController {
   @ApiOperation({ summary: 'Unlock user account (Admin only)' })
   @ApiBearerAuth()
   @ApiResponse({ status: 200, description: 'Unlock user successfully' })
+  /** Admin unlocks a previously locked account. */
   @Post(':id/unlock')
   unlockUser(@Param('id') id: string, @User() user: IUser) {
     return this.usersService.unlockUser(id, user);
@@ -173,6 +175,7 @@ export class UsersController {
   @Roles(Role.ADMIN)
   @ApiOperation({ summary: 'Approve HR account (Admin only)' })
   @ApiBearerAuth()
+  /** Admin approves HR registration. */
   @Post(':id/approve-hr')
   approveHr(@Param('id') id: string, @User() user: IUser) {
     return this.usersService.approveHr(id, user);
@@ -182,6 +185,7 @@ export class UsersController {
   @Roles(Role.ADMIN)
   @ApiOperation({ summary: 'Get pending HR accounts (Admin only)' })
   @ApiBearerAuth()
+  /** Admin list for HR accounts waiting approval. */
   @Get('/admin/pending-hrs')
   findPendingHrs() {
     return this.usersService.findPendingHrs();

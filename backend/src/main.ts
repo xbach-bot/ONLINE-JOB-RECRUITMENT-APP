@@ -67,8 +67,8 @@ async function bootstrap() {
       configService.get<string>('URL_FRONTEND'),
       'http://localhost:3000',
       'http://localhost:8081',
-      'http://192.168.1.238:8081',
-      'exp://192.168.1.238:8081',
+      'http://172.20.10.2:8081',
+      'exp://172.20.10.2:8081',
     ],
     credentials: true,
   });

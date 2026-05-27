@@ -34,11 +34,16 @@ export class CompaniesController {
 
   @CacheTTL(60)
   @Get()
+  /**
+   * Public company list with search/pagination.
+   * Optional userId in query enables isFollowed flags.
+   */
   findAll(@Query() query: string) {
     return this.companiesService.findAll(query);
   }
 
   @Get(':id')
+  /** Get company detail (includes HRs and job count). */
   findOne(@Param('id') id: string) {
     return this.companiesService.findOne(id);
   }
@@ -63,12 +68,14 @@ export class CompaniesController {
 
   @UseGuards(JwtAuthGuard)
   @Post('/follow')
+  /** Candidate follows a company. */
   followCompany(@Body() body: FollowCompanyDto, @User() user: IUser) {
     return this.companiesService.followCompany(body, user);
   }
 
   @UseGuards(JwtAuthGuard)
   @Post('/unfollow')
+  /** Candidate unfollows a company. */
   unfollowCompany(@Body() body: FollowCompanyDto, @User() user: IUser) {
     return this.companiesService.unfollowCompany(body, user);
   }
@@ -83,6 +90,7 @@ export class CompaniesController {
   @Post('/verify/:companyId')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.ADMIN)
+  /** Admin toggles company active status (approve/lock). */
   verifyCompany(@Param('companyId') companyId: string) {
     return this.companiesService.verifyCompany(companyId);
   }

@@ -63,6 +63,7 @@ const AdminCompanyDetailScreen: React.FC = () => {
 
 
   const confirmToggleActive = () => {
+    // Admin approve/lock company by toggling active status.
     if (!company) return;
     Alert.alert(
       company.isActive ? 'Xác nhận hủy kích hoạt' : 'Xác nhận kích hoạt',

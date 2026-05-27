@@ -5,6 +5,7 @@ import { io, Socket } from 'socket.io-client';
 let socket: Socket | null = null;
 
 export function connectNotificationSocket(userId: string) {
+  // Single socket connection per user session.
   if (socket) return socket;
   if (!userId) return null;
   socket = io(SOCKET_URL, {

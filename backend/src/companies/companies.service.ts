@@ -96,6 +96,7 @@ export class CompaniesService {
   }
 
   async findAll(qs: any) {
+    // Candidate search list with optional follow status and job count.
     const { filter, sort, population } = aqp(qs);
     delete filter.current;
     delete filter.pageSize;
@@ -163,6 +164,7 @@ export class CompaniesService {
   }
 
   async followCompany(company: FollowCompanyDto, user: IUser) {
+    // Add follower to company and notify HRs.
     const { companyId } = company;
 
     const companyExist = await this.companyModel.findOne({ _id: companyId });
@@ -205,6 +207,7 @@ export class CompaniesService {
   }
 
   async verifyCompany(companyId: string) {
+    // Toggle company active state and sync all related jobs.
     const companyExist = await this.companyModel.findOne({ _id: companyId });
     if (!companyExist) throw new BadRequestException('Company not found');
 
@@ -270,6 +273,7 @@ export class CompaniesService {
   }
 
   async unfollowCompany(company: FollowCompanyDto, user: IUser) {
+    // Remove follower from company.
     const { companyId } = company;
 
     const companyExist = await this.companyModel.findOne({ _id: companyId });
@@ -293,6 +297,7 @@ export class CompaniesService {
   }
 
   async findOne(id: string) {
+    // Company detail with HR list and job count.
     if (!mongoose.Types.ObjectId.isValid(id)) {
       throw new NotFoundException('Company not found');
     }

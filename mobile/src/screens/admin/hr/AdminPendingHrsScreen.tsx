@@ -54,6 +54,7 @@ const AdminPendingHrsScreen: React.FC = () => {
   );
 
   const handleApprove = (hr: IUser) => {
+    // Admin approve pending HR accounts.
     Alert.alert(
       'Xác nhận duyệt',
       `Bạn có chắc chắn muốn duyệt tài khoản HR "${hr.name}" (${hr.email})?`,

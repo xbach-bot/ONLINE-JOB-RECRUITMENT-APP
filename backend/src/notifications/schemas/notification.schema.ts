@@ -37,16 +37,19 @@ export class Notification {
 
   // Navigation target type (for mobile navigation)
   @Prop({ type: String, enum: NotificationTargetType, default: NotificationTargetType.NONE })
+  // Client navigation target type (job/company/application/etc.).
   targetType: string;
 
   // Target ID for navigation (jobId, companyId, applicationId, etc.)
   @Prop()
+  // Target entity ID for navigation.
   targetId: string;
 
   @Prop({ type: Object })
   data: Record<string, any>;
 
   @Prop({ default: false })
+  // Read status for badge counts.
   isRead: boolean;
 
   @Prop()

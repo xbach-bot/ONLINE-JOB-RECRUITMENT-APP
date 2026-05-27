@@ -22,6 +22,7 @@ export class NotificationsController {
   @Get()
   @UseGuards(JwtAuthGuard)
   @ResponseMessage('Get notifications')
+  /** Paginated notification list for current user. */
   findByUser(
     @User() user: IUser,
     @Query('page') page: string = '1',
@@ -45,6 +46,7 @@ export class NotificationsController {
   @Patch(':id/read')
   @UseGuards(JwtAuthGuard)
   @ResponseMessage('Mark notification as read')
+  /** Mark a single notification as read. */
   markAsRead(@Param('id') id: string, @User() user: IUser) {
     return this.notificationsService.markAsRead(id, user);
   }
@@ -52,6 +54,7 @@ export class NotificationsController {
   @Post('mark-all-read')
   @UseGuards(JwtAuthGuard)
   @ResponseMessage('Mark all notifications as read')
+  /** Mark all notifications as read for current user. */
   markAllAsRead(@User() user: IUser) {
     return this.notificationsService.markAllAsRead(user);
   }

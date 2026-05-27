@@ -45,6 +45,7 @@ const CompaniesScreen: React.FC<CompaniesScreenProps> = ({ navigation }) => {
   }, []);
 
   const loadCompanies = async (pageNum = 1, search = '') => {
+    // Candidate list with optional search and follow flags.
     const query: any = { current: pageNum, pageSize: 10 };
     if (search) query.name = search;
     if (user?._id) query.userId = user._id;
@@ -70,6 +71,7 @@ const CompaniesScreen: React.FC<CompaniesScreenProps> = ({ navigation }) => {
   };
 
   const handleFollow = async (company: ICompany) => {
+    // Toggle follow status without a full refetch.
     if (company.isFollowed) {
       await dispatch(unfollowCompany(company._id));
     } else {

@@ -52,6 +52,7 @@ const NotificationsScreen: React.FC = () => {
 
   // Handle notification click - navigate to appropriate screen based on targetType
   const handleNotificationPress = async (notification: INotification) => {
+    // Update read state before navigating.
     // Mark as read first
     if (!notification.isRead) {
       try {
@@ -127,6 +128,7 @@ const NotificationsScreen: React.FC = () => {
   };
 
   const handleMarkAllAsRead = async () => {
+    // Bulk update read state in UI after API call.
     try {
       await notificationService.markAllAsRead();
       setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));

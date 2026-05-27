@@ -50,6 +50,7 @@ export class User {
   isDeleted: boolean;
 
   @Prop({ default: false })
+  // Admin lock flag for user accounts.
   isLocked: boolean;
 
   @Prop()
@@ -59,9 +60,11 @@ export class User {
   lockedReason: string;
 
   @Prop({ default: true })
+  // Admin approval for HR accounts.
   isApproved: boolean;
 
   @Prop({ type: Object })
+  // HR registration info before approval.
   registrationCompany: {
     name: string;
     taxCode: string;

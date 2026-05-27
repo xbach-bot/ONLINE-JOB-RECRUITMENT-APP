@@ -16,6 +16,7 @@ export class NotificationsService {
   ) {}
 
   async create(createNotificationDto: CreateNotificationDto) {
+    // Persist notification and push via WebSocket.
     const { userId, title, content, type, targetType, targetId, data } = createNotificationDto;
 
     if (!mongoose.Types.ObjectId.isValid(userId)) {
@@ -66,6 +67,7 @@ export class NotificationsService {
   }
 
   async findByUser(userId: string, page: number, limit: number) {
+    // Paginated list with unread count metadata.
     if (!mongoose.Types.ObjectId.isValid(userId)) {
       throw new BadRequestException('User not found');
     }
@@ -100,6 +102,7 @@ export class NotificationsService {
   }
 
   async markAsRead(id: string, user: IUser) {
+    // Mark a single notification read.
     if (!mongoose.Types.ObjectId.isValid(id)) {
       throw new BadRequestException('Notification not found');
     }
@@ -112,6 +115,7 @@ export class NotificationsService {
   }
 
   async markAllAsRead(user: IUser) {
+    // Bulk update for all unread notifications.
     return this.notificationModel.updateMany(
       { user: user._id, isRead: false },
       { isRead: true, readAt: new Date() },
@@ -130,6 +134,7 @@ export class NotificationsService {
   }
 
   async getUnreadCount(userId: string) {
+    // Unread badge counter.
     if (!mongoose.Types.ObjectId.isValid(userId)) {
       throw new BadRequestException('User not found');
     }

@@ -37,6 +37,7 @@ const initialState: CompanyState = {
 
 export const fetchCompanies = createAsyncThunk(
   'companies/fetchCompanies',
+  // Search companies for candidate list.
   async (params: ICompanySearchParams, { rejectWithValue }) => {
     try {
       const response = await companyService.getCompanies(params);
@@ -61,6 +62,7 @@ export const fetchCompanyById = createAsyncThunk(
 
 export const followCompany = createAsyncThunk(
   'companies/followCompany',
+  // Follow company and update local state.
   async (companyId: string, { rejectWithValue }) => {
     try {
       await companyService.followCompany(companyId);
@@ -73,6 +75,7 @@ export const followCompany = createAsyncThunk(
 
 export const unfollowCompany = createAsyncThunk(
   'companies/unfollowCompany',
+  // Unfollow company and update local state.
   async (companyId: string, { rejectWithValue }) => {
     try {
       await companyService.unfollowCompany(companyId);

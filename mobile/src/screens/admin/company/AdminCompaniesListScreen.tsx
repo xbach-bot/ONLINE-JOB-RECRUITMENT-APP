@@ -24,6 +24,7 @@ const AdminCompaniesListScreen: React.FC = () => {
   const [search, setSearch] = useState('');
 
   const load = async (params: any = {}) => {
+    // Admin list with status and search filters.
     setLoading(true);
     try {
       const query: any = { pageSize: 100 };

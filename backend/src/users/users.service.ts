@@ -265,6 +265,7 @@ export class UsersService {
   }
 
   // Lock user account (Admin only)
+  // Updates lock flags and audit metadata.
   async lockUser(userId: string, reason: string, adminUser: IUser) {
     if (!mongoose.Types.ObjectId.isValid(userId)) {
       throw new NotFoundException('Người dùng không tồn tại');
@@ -300,6 +301,7 @@ export class UsersService {
   }
 
   // Unlock user account (Admin only)
+  // Clears lock flags and audit metadata.
   async unlockUser(userId: string, adminUser: IUser) {
     if (!mongoose.Types.ObjectId.isValid(userId)) {
       throw new NotFoundException('Người dùng không tồn tại');
@@ -331,6 +333,7 @@ export class UsersService {
   }
 
   // Approve HR account (Admin only)
+  // Marks HR account as approved.
   async approveHr(userId: string, adminUser: IUser) {
     if (!mongoose.Types.ObjectId.isValid(userId)) {
       throw new NotFoundException('Người dùng không tồn tại');
@@ -371,6 +374,7 @@ export class UsersService {
   }
 
   // Get pending HR accounts (Admin only)
+  // Returns HR accounts that are not approved yet.
   async findPendingHrs() {
     return await this.userModel
       .find({ role: Role.HR, isApproved: false, isDeleted: false })

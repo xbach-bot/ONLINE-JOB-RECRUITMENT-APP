@@ -38,11 +38,13 @@ export const usersService = {
   },
 
   async lockUser(userId: string, reason?: string): Promise<IApiResponse<any>> {
+    // Admin lock user account.
     const response = await api.post(`/users/${userId}/lock`, { reason });
     return response.data;
   },
 
   async unlockUser(userId: string): Promise<IApiResponse<any>> {
+    // Admin unlock user account.
     const response = await api.post(`/users/${userId}/unlock`);
     return response.data;
   },
@@ -53,6 +55,7 @@ export const usersService = {
   },
 
   async approveHr(userId: string): Promise<IApiResponse<any>> {
+    // Admin approve HR account.
     const response = await api.post(`/users/${userId}/approve-hr`);
     return response.data;
   },

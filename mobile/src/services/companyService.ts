@@ -11,6 +11,7 @@ export interface ICompanySearchParams {
 }
 
 export const companyService = {
+  // Candidate search/list companies with optional filters.
   async getCompanies(params: ICompanySearchParams = {}): Promise<IApiResponse<IPaginatedResponse<ICompany>>> {
     const queryParams = new URLSearchParams();
     
@@ -24,16 +25,19 @@ export const companyService = {
     return response.data;
   },
 
+  // Company detail for candidate/admin/HR views.
   async getCompanyById(id: string): Promise<IApiResponse<ICompany>> {
     const response = await api.get(`/companies/${id}`);
     return response.data;
   },
 
+  // Candidate follows a company.
   async followCompany(companyId: string): Promise<IApiResponse<any>> {
     const response = await api.post('/companies/follow', { companyId });
     return response.data;
   },
 
+  // Candidate unfollows a company.
   async unfollowCompany(companyId: string): Promise<IApiResponse<any>> {
     const response = await api.post('/companies/unfollow', { companyId });
     return response.data;
@@ -54,11 +58,13 @@ export const companyService = {
     return response.data;
   },
 
+  // Admin toggles company active status (approve/lock).
   async verifyCompany(id: string): Promise<IApiResponse<any>> {
     const response = await api.post(`/companies/verify/${id}`);
     return response.data;
   },
 
+  // Admin list with filters and active status.
   async getAllCompaniesByAdmin(params: ICompanySearchParams = {}): Promise<IApiResponse<IPaginatedResponse<ICompany>>> {
     const queryParams = new URLSearchParams();
     if (params.current) queryParams.append('current', params.current.toString());

@@ -54,6 +54,7 @@ const CompanyDetailScreen: React.FC<CompanyDetailScreenProps> = ({ navigation, r
   }, [companyId]);
 
   const loadCompanyData = async () => {
+    // Load company detail, jobs, and comments together.
     try {
       const [companyRes, jobsRes, commentsRes] = await Promise.all([
         companyService.getCompanyById(companyId),
@@ -73,6 +74,7 @@ const CompanyDetailScreen: React.FC<CompanyDetailScreenProps> = ({ navigation, r
   };
 
   const handleFollow = () => {
+    // Toggle follow status via redux thunk.
     if (isFollowing) {
       dispatch(unfollowCompany(companyId));
     } else {
